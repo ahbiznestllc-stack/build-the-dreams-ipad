@@ -227,6 +227,29 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
 .bn{position:absolute;top:4px;left:0;display:flex;align-items:center;gap:8px;white-space:nowrap;background:linear-gradient(90deg,#2a1116,#3a1a20 60%,#2a1116);border:1px solid #ff4f6455;border-radius:999px;padding:4px 16px 4px 4px;font-size:14px;font-weight:600}
 .bn svg{width:34px;height:34px}
 .bn b{color:var(--gold)}
+#hit{position:absolute;right:14px;bottom:92px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8a,var(--acc) 60%,#b8283b);color:#fff;z-index:36;display:none;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px #ff4f6466}
+#hit.on{display:flex}
+#hit>svg:not(.ring){width:40px;height:40px}
+#hit b{font-size:17px;line-height:1}
+#hit small{font-size:13px;font-weight:700;opacity:.9}
+#hit:active{transform:scale(.92)}
+#hit .ring{position:absolute;inset:-6px;width:108px;height:108px;transform:rotate(-90deg)}
+#hit .ring circle{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:289;animation:ring 4s linear forwards}
+@keyframes ring{to{stroke-dashoffset:289}}
+#side{position:absolute;left:0;top:52%;z-index:36;pointer-events:none}
+.cs{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#2a1116 70%,transparent);border-radius:0 999px 999px 0;padding:6px 18px 6px 10px}
+.cs span{display:flex;flex-direction:column;font-size:13px;line-height:1.2}
+.cs small{color:var(--mut)}
+.cs svg{width:40px;height:40px}
+.cs em{font-style:normal;font-size:30px;font-weight:800;color:var(--gold);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.flyg{position:absolute;left:0;top:0;width:60px;height:60px;z-index:37;pointer-events:none}
+.win{position:absolute;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none;background:#0007;animation:fade 2.6s both}
+.wp{width:84%;background:#141416;border:1px solid #2a2a2f;border-radius:26px;padding:20px 16px 0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.wp svg{width:110px;height:110px;margin:6px 0}
+.wt{font-size:26px;font-weight:800;color:var(--gold)}
+.wb{display:block;width:calc(100% + 32px);background:#0f3324;color:var(--ok);font-size:30px;font-weight:800;padding:12px 10px 2px;margin-top:6px}
+.wp small{display:block;width:calc(100% + 32px);background:#0f3324;color:#9fe3c2;padding:0 10px 14px;font-size:13px}
+@keyframes fade{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
 #toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:#26262b;border:1px solid #333;color:var(--ink);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;pointer-events:none;width:max-content;max-width:86%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .demo{font-size:13px;color:var(--mut);text-align:center;padding:4px 16px 18px}
@@ -245,6 +268,8 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
   </nav>
   <div id="bnl"></div>
   <div id="fx"></div>
+  <div id="side"></div>
+  <button id="hit" data-a="hit" aria-label="Send again"></button>
   <div id="sh"><div class="shb" data-a="close"></div><div class="shp" id="shp"></div></div>
   <div id="toast" role="status"></div>
 </div>
@@ -532,21 +557,51 @@ function giftSheet(){
 }
 function sendGift(){
   const g=GIFTS[S.gt][S.gsel];if(!g)return;
-  const q=+($('#qty')?.value||1);S.qty=q;
+  const q=+($('#qty')?.value||1);S.qty=q;closeSheet();C=null;fire(g,q,true);
+}
+let C=null,hT;
+function fire(g,q,first){
   const party=S.view==='party';
   let names;
   if(party){const on=S.seats.filter(s=>typeof s==='object');names=S.tgt==='all'?on.map(s=>s.n):[S.seats[S.tgt]?.n].filter(Boolean)}
   else names=[ROOMS[S.room].h];
-  if(!names.length)return toast('Pick someone to send to');
+  if(!names.length){hideHit();return toast('Pick someone to send to')}
   const cost=g.p*q*names.length;
-  if(cost>S.coins){closeSheet();toast('Not enough coins. Recharge in your wallet.');setTimeout(()=>go('wallet'),900);return}
+  if(cost>S.coins){hideHit();toast('Not enough coins. Recharge in your wallet.');setTimeout(()=>go('wallet'),900);return}
   S.coins-=cost;S.wxp+=g.l?Math.round(cost*.1):cost;
   const to=S.tgt==='all'&&party?'all mic':names[0];
   let rw=null;
-  if(g.l){rw=pick();if(rw.xp)S.wxp+=rw.xp;else{const ex=S.inv.find(x=>x.n===rw.it);if(ex)ex.d=rw.d;else S.inv.unshift({n:rw.it,d:rw.d})}}
-  addChat({k:'gift',u:ME.n,t:`sent ${g.n} x${q} to ${to}`});
-  closeSheet();
-  play(g,q,to,rw);
+  if(g.l&&Math.random()<.4){rw=pick();if(rw.xp)S.wxp+=rw.xp;else{const ex=S.inv.find(x=>x.n===rw.it);if(ex)ex.d=rw.d;else S.inv.unshift({n:rw.it,d:rw.d})}}
+  const key=g.n+'|'+to,cont=C&&C.k===key;
+  if(cont)C.n+=q;else C={k:key,g,q,to,n:q};
+  const lm=S.chat[S.chat.length-1];
+  if(cont&&lm&&lm.k==='gift'&&lm.u===ME.n){lm.t=`sent ${g.n} x${C.n} to ${to}`;const c=$('#chat');if(c)c.innerHTML=chatH()}
+  else addChat({k:'gift',u:ME.n,t:`sent ${g.n} x${q} to ${to}`});
+  if(first)play(g,q,to,null);else{fly(g);banner(ME.n,g,C.n,to)}
+  if(rw)setTimeout(()=>win(rw),first?700:150);
+  side();showHit();
+}
+function showHit(){
+  const h=$('#hit');h.innerHTML=`<svg viewBox="0 0 100 100" class="ring"><circle cx="50" cy="50" r="46"/></svg>${art(C.g.k)}<b>Hit</b><small>x${C.q}</small>`;
+  h.classList.add('on');clearTimeout(hT);hT=setTimeout(hideHit,4000);
+}
+function hideHit(){clearTimeout(hT);$('#hit').classList.remove('on');$('#side').innerHTML='';C=null}
+function side(){
+  $('#side').innerHTML=`<div class="cs">${av(ME.n,ME.c,40)}<span><b>${esc(ME.n)}</b><small>to ${esc(C.to)}</small></span>${art(C.g.k)}<em>x${C.n}</em></div>`;
+}
+function fly(g){
+  if(RM)return;
+  const app=$('#app').getBoundingClientRect(),from=$('#hit').getBoundingClientRect();
+  let t=S.view==='party'&&S.tgt!=='all'?document.querySelector(`[data-s="${S.tgt}"] .ring`):null;
+  const tr=t?t.getBoundingClientRect():{left:app.left+app.width/2-30,top:app.top+app.height*.3,width:60,height:60};
+  const e=document.createElement('div');e.className='flyg';e.innerHTML=art(g.k);$('#app').appendChild(e);
+  const x0=from.left-app.left+from.width/2-30,y0=from.top-app.top+from.height/2-30,x1=tr.left-app.left+tr.width/2-30,y1=tr.top-app.top+tr.height/2-30;
+  e.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-60}px) scale(1.3)`},{transform:`translate(${x1}px,${y1}px) scale(.9)`,opacity:.2}],{duration:750,easing:'ease-in-out'}).onfinish=()=>e.remove();
+}
+function win(rw){
+  const e=document.createElement('div');e.className='win';
+  e.innerHTML=`<div class="wp"><span class="wt">Lucky reward</span>${art(rw.xp?'star':'chest')}<span class="wb">${esc(rw.xp?'+'+rw.xp+' XP':rw.it)}</span><small>${esc(rw.xp?'Wealth level bonus':'Added to your backpack · '+rw.d)}</small></div>`;
+  $('#app').appendChild(e);setTimeout(()=>e.remove(),2600);
 }
 function pick(){const t=REWARDS.reduce((a,b)=>a+b.w,0);let x=Math.random()*t;for(const r of REWARDS){if((x-=r.w)<0)return r}return REWARDS[0]}
 let fxT;
@@ -576,12 +631,12 @@ function render(){
   TABS.forEach(t=>$('#n-'+t).classList.toggle('on',t===v));
   if(v==='party'||v==='live'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
 }
-function go(v){clearTimeout(fxT);$('#fx').className='';$('#fx').innerHTML='';if(S.view!==v)S.back.push(S.view);if(S.back.length>20)S.back.shift();S.view=v;closeSheet();render();$('#view').scrollTop=0}
+function go(v){hideHit();clearTimeout(fxT);$('#fx').className='';$('#fx').innerHTML='';if(S.view!==v)S.back.push(S.view);if(S.back.length>20)S.back.shift();S.view=v;closeSheet();render();$('#view').scrollTop=0}
 function num(id){return parseInt(String($(id)?.value||'').replace(/\D/g,''),10)||0}
 
 const A={
 go:v=>go(v),
-back:()=>{S.view=S.back.pop()||'home';closeSheet();render()},
+back:()=>{hideHit();S.view=S.back.pop()||'home';closeSheet();render()},
 tab:v=>{S.back=[];S.view=v;render();$('#view').scrollTop=0},
 close:closeSheet,
 ht:v=>{S.ht=v;render()},
@@ -594,6 +649,7 @@ gt:v=>{S.gt=v;S.gsel=0;giftSheet()},
 gs:v=>{S.gsel=+v;document.querySelectorAll('.gi').forEach((e,i)=>e.classList.toggle('on',i===S.gsel))},
 tg:v=>{S.tgt=v==='all'?'all':+v;giftSheet()},
 send:sendGift,
+hit:()=>{if(C)fire(C.g,C.q,false)},
 use:v=>{const it=S.inv[+v];if(!it)return;if(it.n.startsWith('Frame'))S.frame=true;closeSheet();toast(it.n+' equipped')},
 seat:v=>{v=+v;const s=S.seats[v];
   if(s===1)return toast('This seat is locked by the host');
