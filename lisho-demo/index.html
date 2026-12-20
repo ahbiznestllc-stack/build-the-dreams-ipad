@@ -66,11 +66,11 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
 .banner .tx{padding:18px;flex:1}
 .banner h2{font-size:24px;line-height:1.1;font-weight:800}
 .banner p{color:var(--mut);font-size:13px;margin-top:6px}
-.banner svg{width:132px;flex:none;margin-right:6px}
+
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 20px}
 .rc{position:relative;aspect-ratio:1/1.12;border-radius:20px;overflow:hidden;text-align:left;background:var(--s1);border:1px solid var(--line)}
-.rc .cv{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),radial-gradient(circle at 15% 90%,color-mix(in srgb,var(--c) 25%,transparent),transparent 55%),#121214}
-.rc .big{position:absolute;right:10px;top:34px;font-size:84px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 70%,#fff);opacity:.9}
+.rc .cv{position:absolute;inset:0;background:#121214}
+/*old*/.rc .bigx{position:absolute;right:10px;top:34px;font-size:84px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--c) 70%,#fff);opacity:.9}
 .rc .lvr{position:absolute;left:10px;top:10px;font-size:13px;font-weight:800;background:#000a;padding:3px 9px;border-radius:999px;display:flex;gap:5px;align-items:center}
 .rc .ft{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,#000d)}
 .rc .ft b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -250,6 +250,25 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
 .wb{display:block;width:calc(100% + 32px);background:#0f3324;color:var(--ok);font-size:30px;font-weight:800;padding:12px 10px 2px;margin-top:6px}
 .wp small{display:block;width:calc(100% + 32px);background:#0f3324;color:#9fe3c2;padding:0 10px 14px;font-size:13px}
 @keyframes fade{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+.ga{width:100%;height:auto;display:block;object-fit:contain}
+.av.pic{object-fit:cover;background:#222;display:inline-block}
+.rc .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.rc .ludoi{position:absolute;left:22%;top:14%;width:56%}
+.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 22%,transparent 55%,#000c)}
+.banner{position:relative;background:url(img/bg_banner.jpg) center/cover}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e 35%,#0006)}
+.banner>*{position:relative}
+.banner .ga{width:110px;margin-right:14px}
+.room{background:linear-gradient(#000b,#000d 40%,#000f),url(img/bg_party.jpg) center/cover}
+.wc img.bg{position:absolute;right:-6px;bottom:-8px;width:72px;height:72px}
+.bal img.ic{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.gi .ga{width:54px;height:54px}
+.cs .ga{width:40px;height:40px}
+.bn .ga{width:34px;height:34px}
+#hit .ga{width:42px;height:42px}
+.wp .ga{width:120px;height:120px;margin:6px 0}
+.fxg .ga{filter:none}
 #toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:#26262b;border:1px solid #333;color:var(--ink);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:50;pointer-events:none;width:max-content;max-width:86%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .demo{font-size:13px;color:var(--mut);text-align:center;padding:4px 16px 18px}
@@ -323,9 +342,9 @@ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
 party:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/>'
 };
 const ic=(n,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
-const coin=(s=16)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2c14e"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#b8862a" stroke-width="1.4"/><path d="M10 7.5v8.6h5" stroke="#7a520e" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const dia=(s=16)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12L22.5 9 12 21.5 1.5 9z" fill="#62c8ff"/><path d="M1.5 9h21M8.5 3.5 12 21.5l3.5-18M6 3.5 9 9l3-5.5L15 9l3-5.5" fill="none" stroke="#d4f1ff" stroke-width=".9"/></svg>`;
-
+const coin=(s=16)=>`<img class="ic" src="img/g_coin.png" width="${s}" height="${s}" alt="">`;
+const dia=(s=16)=>`<img class="ic" src="img/g_gem_stone.png" width="${s}" height="${s}" alt="">`;
+const PH={'Hamza':'hamza','Ayesha':'ayesha','Bilal':'bilal','Sana':'sana','Usman':'usman','Mahnoor':'mahnoor','Zain':'zain','Ali':'ali','Lisho User':'me','Hina':'hina','Rooh':'rooh','Iqra':'iqra','Laiba':'laiba','Nida':'nida','Maria':'maria','Imran Coins':'usman','Karachi Topup':'bilal','Lisho Team':'me'};
 /* gift art, 64x64 */
 const ART={
 rose:'<path d="M32 34v24" stroke="#3c9a5f" stroke-width="3"/><path d="M32 47c-6-1-10-5-11-9 5 0 9 3 11 9zm0-4c6-1 9-5 10-9-5 0-8 3-10 9z" fill="#3c9a5f"/><circle cx="32" cy="22" r="13" fill="#d9233f"/><path d="M24 20c3-6 13-6 16 0-4-2-12-2-16 0zm2 6c4 4 8 4 12 0" stroke="#8e1026" stroke-width="2" fill="none"/>',
@@ -342,11 +361,12 @@ lantern:'<path d="M26 10h12M32 5v5" stroke="#c99627" stroke-width="3"/><path d="
 star:'<path d="m32 6 7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#f2c14e"/><path d="m32 16 4 8 9 1.3-6.5 6.3 1.5 9L32 36.4z" fill="#ffe08a"/>',
 chest:'<path d="M22 10l10 12 10-12-5-4H27z" fill="#62c8ff"/><rect x="10" y="30" width="44" height="24" rx="3" fill="#7a4a2a"/><path d="M8 24h48v8H8z" fill="#9a5f36"/><path d="M28 24h8v30h-8z" fill="#f2c14e"/>'
 };
-const art=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg>`;
+const GI={rose:'rose',chai:'hot_beverage',heart:'sparkling_heart',bat:'cricket_game',crown:'crown',rickshaw:'auto_rickshaw',car:'racing_car',palace:'mosque',rocket:'rocket',clover:'four_leaf_clover',lantern:'diya_lamp',star:'glowing_star',chest:'wrapped_gift',trophy:'trophy',gem:'gem_stone'};
+const art=k=>`<img class="ga" src="img/g_${GI[k]||'wrapped_gift'}.png" alt="">`;
 
 const GIFTS={
-general:[{n:'Rose',k:'rose',p:1},{n:'Chai',k:'chai',p:10},{n:'Mehndi Heart',k:'heart',p:99},{n:'Cricket Bat',k:'bat',p:299},{n:'Royal Crown',k:'crown',p:999},{n:'Rickshaw Ride',k:'rickshaw',p:5000},{n:'Supercar',k:'car',p:20000},{n:'White Palace',k:'palace',p:50000},{n:'Moon Rocket',k:'rocket',p:100000}],
-lucky:[{n:'Lucky Clover',k:'clover',p:10,l:1},{n:'Night Lantern',k:'lantern',p:20,l:1},{n:'Wish Star',k:'star',p:50,l:1},{n:'Treasure Box',k:'chest',p:99,l:1}]
+general:[{n:'Rose',k:'rose',p:1},{n:'Chai',k:'chai',p:10},{n:'Mehndi Heart',k:'heart',p:99},{n:'Cricket Bat',k:'bat',p:299},{n:'Royal Crown',k:'crown',p:999},{n:'Rickshaw Ride',k:'rickshaw',p:5000},{n:'Supercar',k:'car',p:20000},{n:'Grand Mosque',k:'palace',p:50000},{n:'Moon Rocket',k:'rocket',p:100000}],
+lucky:[{n:'Lucky Clover',k:'clover',p:10,l:1},{n:'Night Lantern',k:'lantern',p:20,l:1},{n:'Wish Star',k:'star',p:50,l:1},{n:'Gem Box',k:'gem',p:99,l:1}]
 };
 const REWARDS=[{t:'+200 Wealth XP',xp:200,w:40},{t:'Frame · Night Bloom (3 days)',it:'Frame · Night Bloom',d:'3 days',w:22},{t:'Entry effect · Comet (3 days)',it:'Entry effect · Comet',d:'3 days',w:16},{t:'Badge · Lucky Star',it:'Badge · Lucky Star',d:'Permanent',w:10},{t:'Chat bubble · Ember (7 days)',it:'Chat bubble · Ember',d:'7 days',w:12}];
 
@@ -380,7 +400,7 @@ const ME={n:'Lisho User',id:'100245',c:'#ff4f64'};
 
 const req=n=>n<=1?0:Math.round(800*(n-1)**2.2/100)*100;
 const lvl=xp=>{let n=1;while(n<60&&req(n+1)<=xp)n++;return n};
-const av=(n,c,s=40)=>`<span class="av" style="--c:${c};width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc(String(n)[0]||'?')}</span>`;
+const av=(n,c,s=40)=>PH[n]?`<img class="av pic" src="img/u_${PH[n]}.jpg" width="${s}" height="${s}" alt="" style="width:${s}px;height:${s}px">`:`<span class="av" style="--c:${c};width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc(String(n)[0]||'?')}</span>`;
 const lvW=()=>`<span class="lv w">${ic('shield',13)}LV.${lvl(S.wxp)}</span>`;
 const lvC=()=>`<span class="lv c">${ic('heart',13)}LV.${lvl(S.cxp)}</span>`;
 const hdr=(t,r='')=>`<header class="hd"><button class="ib" data-a="back" aria-label="Back">${ic('back')}</button><h1>${t}</h1><div class="hr">${r}</div></header>`;
@@ -398,20 +418,17 @@ V.home=()=>{
   return `<div class="top"><button class="ib" data-a="go" data-v="rank" aria-label="Rank">${ic('trophy')}</button>
   <label class="srch">${ic('search',18)}<input id="q" placeholder="Search nickname or ID" autocomplete="off"></label></div>
   <div class="hrow"><div class="seg">${tabs.map(([k,t])=>`<button class="${S.ht===k?'on':''}" data-a="ht" data-v="${k}">${t}</button>`).join('')}</div><span class="chip">Pakistan</span></div>
-  <div class="banner"><div class="tx"><h2>Host of the week</h2><p>Top 3 hosts win a Night Bloom frame and a home banner spot.</p></div>
-  <svg viewBox="0 0 64 64">${ART.crown}</svg></div>
+  <div class="banner"><div class="tx"><h2>Host of the week</h2><p>Top 3 hosts win a Night Bloom frame and a home banner spot.</p></div>${art('trophy')}</div>
   <div class="grid" id="grid">${grid('')}</div>
   <p class="demo">Demo app · sample rooms and users</p>`;
 };
 function grid(q){
   q=q.trim().toLowerCase();
   let rs=ROOMS.map((r,i)=>({...r,i})).filter(r=>S.ht==='hot'||r.k===S.ht).filter(r=>!q||r.n.toLowerCase().includes(q)||r.h.toLowerCase().includes(q));
-  let h=rs.map(r=>`<button class="rc" style="--c:${r.c}" data-a="open" data-v="${r.i}"><div class="cv"></div>
-  <span class="big">${esc(r.h[0])}</span>
+  let h=rs.map(r=>`<button class="rc" style="--c:${r.c}" data-a="open" data-v="${r.i}"><div class="cv">${PH[r.h]&&r.h!==ME.n?`<img src="img/c_${PH[r.h]}.jpg" alt="" loading="lazy">`:''}</div>
   <span class="lvr">${r.k==='party'?ic('mic',14):ic('video',14)}Room LV.${r.lv}</span>
-  ${r.k==='party'?`<span class="dots">${Array.from({length:6},(_,j)=>`<i class="${j<(r.v%5)+2?'o':''}"></i>`).join('')}</span>`:''}
   <div class="ft"><b>${esc(r.n)}</b><span>${esc(r.h)} · ${ic('eye',14)}${r.v}</span></div></button>`);
-  if(S.ht==='hot'&&!q)h.splice(2,0,`<button class="rc ludo" data-a="ludo"><div class="cv"></div><svg viewBox="0 0 64 64" style="position:absolute;inset:14% 14% 30%;width:72%"><rect x="8" y="8" width="48" height="48" rx="8" fill="#f4f1ea"/><circle cx="20" cy="20" r="5" fill="#111"/><circle cx="44" cy="20" r="5" fill="#111"/><circle cx="32" cy="32" r="5" fill="#e2384d"/><circle cx="20" cy="44" r="5" fill="#111"/><circle cx="44" cy="44" r="5" fill="#111"/></svg><div class="ft"><b>Ludo</b><span>Free daily points · no coins</span></div></button>`);
+  if(S.ht==='hot'&&!q)h.splice(2,0,`<button class="rc ludo" data-a="ludo"><div class="cv"></div><img class="ludoi" src="img/g_trophy.png" alt=""><div class="ft"><b>Ludo & games</b><span>Free daily points · no coins</span></div></button>`);
   return h.join('')||'<p class="mut" style="grid-column:1/-1;padding:20px;text-align:center">No rooms found</p>';
 }
 
@@ -438,7 +455,7 @@ function addChat(m){S.chat.push(m);if(S.chat.length>40)S.chat.shift();const c=$(
 
 V.live=()=>{
   const r=ROOMS[S.room]||ROOMS[1];
-  return `<div class="livew"><div class="cam"><svg viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="78" r="42" fill="#5a4044"/><path d="M20 220c4-58 38-90 80-90s76 32 80 90z" fill="#3a2a2e"/><path d="M58 72c2-30 24-46 46-44 24 2 40 20 38 46-8-14-20-22-42-22-18 0-32 8-42 20z" fill="#1a1214"/></svg></div>
+  return `<div class="livew"><div class="cam">${PH[r.h]?`<img src="img/${["Ayesha","Sana","Mahnoor","Ali"].includes(r.h)?"v":"c"}_${PH[r.h]}.jpg" alt="">`:""}</div>
   <div class="rtop"><div class="hostc">${av(r.h,r.c,38)}<div><b>${esc(r.h)}</b><span class="sm mut">${ic('eye',12).replace('class="ic"','class="ic" style="display:inline"')} ${r.v}</span></div><button class="fol ${S.follow?'on':''}" data-a="follow">${S.follow?'Following':'Follow'}</button></div>
   <span class="sp1"></span><span class="pill">LIVE</span><button class="ib" data-a="back" aria-label="Close">${ic('close')}</button></div>
   <div class="sp1" data-a="heart" style="min-height:200px"></div>
@@ -450,12 +467,12 @@ V.live=()=>{
   <button class="gbtn" data-a="gift" aria-label="Gifts">${ic('gift',26)}</button></div></div>`;
 };
 
-V.me=()=>`<div class="ph">${av(ME.n,ME.c,104).replace('class="av"',`class="av ${S.frame?'fr':''}"`)}
+V.me=()=>`<div class="ph">${av(ME.n,ME.c,104).replace('class="av',`class="av ${S.frame?'fr ':''}`)}
   <h2>${esc(ME.n)}</h2><button class="idb" data-a="copy">ID ${ME.id} ${ic('copy',16)}</button>
   <div class="row" style="margin-top:10px;justify-content:center">${lvW()}${lvC()}</div>
   <div class="stats"><div><b>12</b><span>Friends</span></div><div><b>48</b><span>Following</span></div><div><b>315</b><span>Fans</span></div></div></div>
-  <div class="wal"><button class="wc co" data-a="go" data-v="wallet"><span>Coins</span><b>${fmt(S.coins)}</b><svg class="bg" width="70" height="70" viewBox="0 0 24 24">${coin(24).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></button>
-  <button class="wc di" data-a="go" data-v="diamonds"><span>Diamonds</span><b>${fmt(S.dia)}</b><svg class="bg" width="70" height="70" viewBox="0 0 24 24">${dia(24).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></button></div>
+  <div class="wal"><button class="wc co" data-a="go" data-v="wallet"><span>Coins</span><b>${fmt(S.coins)}</b><img class="bg" src="img/g_coin.png" alt=""></button>
+  <button class="wc di" data-a="go" data-v="diamonds"><span>Diamonds</span><b>${fmt(S.dia)}</b><img class="bg" src="img/g_gem_stone.png" alt=""></button></div>
   <div class="card quick">${[['store','Mall'],['crown','VIP'],['task','Tasks']].map(([i,t])=>`<button class="qb" data-a="soon" data-v="${t}"><span class="qi">${ic(i,26)}</span>${t}</button>`).join('')}</div>
   <div class="card menu">${[['bag','Backpack','bag'],['game','Game','ludo'],['door','My Room','myroom'],['users','CP Space','soon'],['trophy','Level','level'],['badge','Badge','soon'],['heart','Contribution','soon'],['ban','Blacklist','soon']].map(([i,t,a])=>`<button class="qb" data-a="${a==='level'?'go':a}" data-v="${a==='level'?'level':t}"><span class="qi">${ic(i,26)}</span>${t}</button>`).join('')}</div>
   <div class="biz"><p class="sm mut" style="margin:0 2px 8px">Business</p>
@@ -518,7 +535,7 @@ V.admin=()=>{
   <p class="note">Demo: in the real app this is a separate secure web panel.</p></div>`;
 };
 
-const RANK={wealth:[['Leader Niazi',9820000],['Mr Love',7410000],['Royal Ahmed',5260000],['Hamza',3990000],['Zain',2780000],['Bilal',2100000],['Ali',1650000]],charm:[['Ayesha',8450000],['Sana',6120000],['Mahnoor',4380000],['Rooh',3010000],['Hina',2440000],['Iqra',1900000],['Laiba',1210000]]};
+const RANK={wealth:[['Zain',9820000],['Hamza',7410000],['Usman',5260000],['Ali',3990000],['Bilal',2780000],['Imran Coins',2100000],['Karachi Topup',1650000]],charm:[['Ayesha',8450000],['Sana',6120000],['Mahnoor',4380000],['Rooh',3010000],['Hina',2440000],['Iqra',1900000],['Laiba',1210000]]};
 V.rank=()=>{const L=RANK[S.rt];const p=[L[1],L[0],L[2]];const hs=[90,120,70];
   return `<header class="hd"><span style="width:44px"></span><h1>Rank</h1><div class="hr"></div></header>
   <div class="seg" style="justify-content:center">${[['wealth','Wealth'],['charm','Charm']].map(([k,t])=>`<button class="${S.rt===k?'on':''}" data-a="rt" data-v="${k}">${t}</button>`).join('')}</div>
@@ -585,7 +602,7 @@ function showHit(){
   const h=$('#hit');h.innerHTML=`<svg viewBox="0 0 100 100" class="ring"><circle cx="50" cy="50" r="46"/></svg>${art(C.g.k)}<b>Hit</b><small>x${C.q}</small>`;
   h.classList.add('on');clearTimeout(hT);hT=setTimeout(hideHit,4000);
 }
-function hideHit(){clearTimeout(hT);$('#hit').classList.remove('on');$('#side').innerHTML='';C=null}
+function hideHit(){clearTimeout(hT);const bl=document.getElementById('bnl');if(bl)bl.innerHTML='';$('#hit').classList.remove('on');$('#side').innerHTML='';C=null}
 function side(){
   $('#side').innerHTML=`<div class="cs">${av(ME.n,ME.c,40)}<span><b>${esc(ME.n)}</b><small>to ${esc(C.to)}</small></span>${art(C.g.k)}<em>x${C.n}</em></div>`;
 }
@@ -637,7 +654,7 @@ function num(id){return parseInt(String($(id)?.value||'').replace(/\D/g,''),10)|
 const A={
 go:v=>go(v),
 back:()=>{hideHit();S.view=S.back.pop()||'home';closeSheet();render()},
-tab:v=>{S.back=[];S.view=v;render();$('#view').scrollTop=0},
+tab:v=>{hideHit();S.back=[];S.view=v;render();$('#view').scrollTop=0},
 close:closeSheet,
 ht:v=>{S.ht=v;render()},
 rt:v=>{S.rt=v;render()},
